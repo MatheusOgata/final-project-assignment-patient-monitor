@@ -8,3 +8,6 @@ build/bitbake-cookerdaemon.log
 build/buildlog.log
 CMakeLists.txt.user
 *.swp
+build/conf/conf-notes.txt
+build/conf/conf-summary.txt
+build/conf/templateconf.cfg
