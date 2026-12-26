@@ -3,4 +3,6 @@ LICENSE = "MIT"
 
 inherit core-image
 
-IMAGE_INSTALL:append = " network-config"
+IMAGE_FEATURES += "ssh-server-openssh"
+
+IMAGE_INSTALL:append = " network-config rsync"
