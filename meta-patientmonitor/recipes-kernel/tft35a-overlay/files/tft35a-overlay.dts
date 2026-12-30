@@ -20,13 +20,13 @@
 		};
 	};
 
-	/* GPIO25 (reset) and GPIO24 (DC) as inputs, matching the vendor overlay. */
+	/* GPIO25 (reset), GPIO24 (DC) and GPIO17 (touch pen-down) as inputs, matching the vendor overlay. */
 	fragment@1 {
 		target = <&gpio>;
 		__overlay__ {
 			tft35a_pins: tft35a_pins {
-				brcm,pins = <25 24>;
-				brcm,function = <0 0>;
+				brcm,pins = <25 24 17>;
+				brcm,function = <0 0 0>;
 			};
 		};
 	};
@@ -70,6 +70,18 @@
 					0x1000036 0x28
 					0x20000ff
 					0x1000029>;
+			};
+
+			/* ADS7846 touch controller on SPI0 CS1, pen-down interrupt on GPIO17. */
+			tft35a_ts: tft35a-ts@1 {
+				compatible = "ti,ads7846";
+				reg = <1>;
+				spi-max-frequency = <2000000>;
+				interrupts = <17 2>;
+				interrupt-parent = <&gpio>;
+				pendown-gpio = <&gpio 17 1>;
+				ti,x-plate-ohms = /bits/ 16 <60>;
+				ti,pressure-max = /bits/ 16 <255>;
 			};
 		};
 	};
