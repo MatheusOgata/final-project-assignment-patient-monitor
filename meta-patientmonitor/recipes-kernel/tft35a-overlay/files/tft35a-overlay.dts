@@ -82,6 +82,16 @@
 				pendown-gpio = <&gpio 17 1>;
 				ti,x-plate-ohms = /bits/ 16 <60>;
 				ti,pressure-max = /bits/ 16 <255>;
+				/*
+				 * Report the full 12-bit ADC range on both axes so the raw
+				 * coordinates are unscaled. Axis swap is off by default and
+				 * can be enabled with "dtoverlay=tft35a:swapxy"; the rotation
+				 * for the 90 degree display is applied by Qt (evdevtouch).
+				 */
+				ti,x-min = /bits/ 16 <0>;
+				ti,x-max = /bits/ 16 <4095>;
+				ti,y-min = /bits/ 16 <0>;
+				ti,y-max = /bits/ 16 <4095>;
 			};
 		};
 	};
@@ -94,5 +104,6 @@
 		fps = <&tft35a>, "fps:0";
 		bgr = <&tft35a>, "bgr:0";
 		debug = <&tft35a>, "debug:0";
+		swapxy = <&tft35a_ts>, "ti,swap-xy?";
 	};
 };
